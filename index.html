@@ -1161,6 +1161,41 @@
       box-shadow: var(--shadow-md);
     }
 
+    /* Print mode for Khutbah reader */
+    @media print {
+      header, footer, .reader-bar, #khutbahListPanel, .notice-box { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .reader-shell { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+    }
+
+    .khutbah-outline {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold-500);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .khutbah-body {
+      font-size: var(--khutbah-size, 1.08rem);
+      line-height: 2.05;
+      color: var(--text);
+    }
+
+    .khutbah-part-title {
+      color: var(--emerald-900);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .khutbah-part-title {
+      color: var(--gold-500);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1420,6 +1455,7 @@
         <a class="nav-link active" href="#/" data-route="/">الرئيسية</a>
         <a class="nav-link" href="#/quran" data-route="/quran">القرآن الكريم</a>
         <a class="nav-link" href="#/hadith" data-route="/hadith">الحديث الشريف</a>
+        <a class="nav-link" href="#/khutbah" data-route="/khutbah">خطب الجمعة</a>
         <a class="nav-link" href="#/fatwa" data-route="/fatwa">مركز الفتوى</a>
         <a class="nav-link" href="#/articles" data-route="/articles">المقالات</a>
         <a class="nav-link" href="#/azkar" data-route="/azkar">الأذكار</a>
@@ -1643,6 +1679,59 @@
       </div>
     </section>
 
+    <!-- KHUTBAH VIEW -->
+    <section class="view" id="view-khutbah" data-view="/khutbah">
+      <div id="khutbahListPanel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">الخطب المنبرية الجاهزة — على منهج وزارة الأوقاف</h2>
+            <p class="section-sub">خطب جمعة مكتوبة ومنظمة (الخطبة الأولى والثانية والعناصر والدعاء) جاهزة للقراءة والنسخ والطباعة.</p>
+          </div>
+          <a href="https://awkafonline.gov.eg" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.84rem;">
+            بوابة وزارة الأوقاف الرسمية ↗
+          </a>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="search" id="khutbahSearchInput" placeholder="ابحث في عناوين وموضوعات خطب الجمعة..." />
+          </div>
+          <div class="filter-pills" id="khutbahCategoryPills">
+            <button class="pill active" data-kcat="all">الكل (٨)</button>
+            <button class="pill" data-kcat="الأخلاق والتزكية">الأخلاق والتزكية</button>
+            <button class="pill" data-kcat="العمل والبناء">العمل والبناء</button>
+            <button class="pill" data-kcat="الأسرة والمجتمع">الأسرة والمجتمع</button>
+            <button class="pill" data-kcat="العبادات والمناسبات">العبادات والمناسبات</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="khutbahGrid"></div>
+      </div>
+
+      <div id="khutbahReaderPanel" style="display:none;">
+        <div class="reader-shell">
+          <div class="reader-bar">
+            <button class="btn btn-secondary" id="backToKhutbahsBtn">→ العودة لقائمة الخطب</button>
+            <div class="reader-controls">
+              <button class="btn btn-secondary" id="kFontDecBtn" title="تصغير الخط">أ-</button>
+              <button class="btn btn-secondary" id="kFontIncBtn" title="تكبير الخط">أ+</button>
+              <button class="btn btn-secondary" id="copyKhutbahBtn">نسخ الخطبة</button>
+              <button class="btn btn-primary" id="printKhutbahBtn">طباعة / PDF</button>
+            </div>
+          </div>
+
+          <div class="surah-banner" style="text-align:right;padding:18px 20px;">
+            <div id="kReaderBadges" class="fatwa-meta" style="margin-bottom:6px;"></div>
+            <h2 id="kReaderTitle" style="font-family:var(--font-ui);font-size:1.55rem;margin:0 0 4px;"></h2>
+            <div id="kReaderMeta" style="font-size:0.83rem;color:var(--text-muted);"></div>
+          </div>
+
+          <div class="khutbah-outline" id="kReaderOutline"></div>
+          <div class="khutbah-body" id="kReaderBody"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- FATWA VIEW -->
     <section class="view" id="view-fatwa" data-view="/fatwa">
       <div class="section-head">
@@ -1775,6 +1864,7 @@
         <a href="#/" data-route="/">الرئيسية</a>
         <a href="#/quran" data-route="/quran">القرآن الكريم</a>
         <a href="#/hadith" data-route="/hadith">الحديث الشريف</a>
+        <a href="#/khutbah" data-route="/khutbah">خطب الجمعة</a>
         <a href="#/fatwa" data-route="/fatwa">مركز الفتوى</a>
         <a href="#/articles" data-route="/articles">المقالات</a>
         <a href="#/azkar" data-route="/azkar">الأذكار</a>
@@ -1930,6 +2020,181 @@
         { hadithnumber: 1, text: "عَنْ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ قَالَ: بَيْنَمَا نَحْنُ عِنْدَ رَسُولِ اللَّهِ ﷺ ذَاتَ يَوْمٍ إِذْ طَلَعَ عَلَيْنَا رَجُلٌ شَدِيدُ بَيَاضِ الثِّيَابِ شَدِيدُ سَوَادِ الشَّعَرِ... (حديث جبريل في الإسلام والإيمان والإحسان)." }
       ]
     };
+
+    // ==============================
+    // 1C. FRIDAY SERMONS (KHUTBAHS — AWQAF STYLE)
+    // ==============================
+    const KHUTBAHS = [
+      {
+        id: "k1", category: "الأخلاق والتزكية", duration: "١٥ دقيقة",
+        title: "حسن الخلق وأثره في بناء الإنسان واستقرار المجتمع",
+        summary: "بيان منزلة حسن الخلق في الإسلام، وربط العبادات بثمرتها السلوكية في المعاملة والرحمة والتسامح.",
+        outline: [
+          "مكانة حسن الخلق في رسالة النبي ﷺ وميزان الأعمال",
+          "الصلة الوثيقة بين صحة العبادة واستقامة السلوك",
+          "مظاهر حسن الخلق في البيت والعمل والشارع",
+          "أثر الأخلاق الفاضلة في تماسك المجتمع ونهضته"
+        ],
+        part1: [
+          "الحمدُ للهِ ربِّ العالمين، القائلِ في كتابهِ الكريمِ مادحاً نبيَّه المصطفى ﷺ: ﴿وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ﴾، وأشهدُ أنْ لا إلهَ إلا اللهُ وحدَه لا شريكَ له، وأشهدُ أنَّ سيدَنا ونبيَّنا محمداً عبدُه ورسولُه، القائلُ: «إنَّما بُعِثْتُ لأُتَمِّمَ صالِحَ الأَخْلاقِ»، اللهم صلِّ وسلِّم وباركْ عليه وعلى آلهِ وصحبهِ أجمعين.",
+          "أما بعدُ، فيا أيها المؤمنون: إنَّ الأخلاقَ الحسنةَ هي روحُ الدينِ وثمرتُه الظاهرة، وليستْ زينةً ثانويةً يُستغنى عنها؛ بل هي أثقلُ ما يوضعُ في ميزانِ العبدِ يومَ القيامة، فقد قال النبيُّ ﷺ: «ما مِنْ شيءٍ أثقلُ في ميزانِ المؤمنِ يومَ القيامةِ مِنْ حُسْنِ الخُلُقِ».",
+          "وقد ربطَ الإسلامُ كلَّ عبادةٍ بثمرتها الأخلاقية؛ فالصلاةُ تنهى عن الفحشاءِ والمنكر، والصيامُ مدرسةٌ لكفِّ اللسانِ وضبطِ النفس، والزكاةُ تطهيرٌ للقلبِ من الشحِّ والأنانية، والحجُّ تدريبٌ على تركِ الرفثِ والفسوقِ والجدال.",
+          "وإنَّ أحوجَ ما تكونُ إليه مجتمعاتُنا اليوم هو إحياءُ خلقِ الرفقِ واللينِ والابتسامةِ الصادقةِ وتقديرِ الكبيرِ ورحمةِ الصغيرِ وحسنِ الجوار، فالكلمةُ الطيبةُ صدقة، وكفُّ الأذى عن الناسِ من أعظمِ القربات."
+        ],
+        part2: [
+          "الحمدُ للهِ حمداً كثيراً طيباً مباركاً فيه، والصلاةُ والسلامُ على خاتمِ الأنبياءِ والمرسلين، وعلى آلهِ وصحبهِ أجمعين.",
+          "عبادَ الله: لنبدأ بأنفسنا وبيوتنا؛ فإنَّ خيرَ الناسِ خيرُهم لأهله، ولنجعلْ حسنَ الخلقِ منهجاً عملياً في تعاملاتنا اليومية، وفي أسواقنا ومؤسساتنا، وفي منشوراتنا على مواقعِ التواصل، نتحرى الصدقَ، ونعفو عند المقدرة، ونحسنُ الظنَّ بالناس.",
+          "اللهم اهدنا لأحسنِ الأخلاقِ لا يهدي لأحسنِها إلا أنت، واصرفْ عنا سيِّئَها لا يصرفُ عنا سيِّئَها إلا أنت، اللهم احفظْ بلادَنا وسائرَ بلادِ المسلمين، واجعلْها آمِنةً مطمئنةً سخاءً رخاءً، وأقمِ الصلاة."
+        ]
+      },
+      {
+        id: "k2", category: "العمل والبناء", duration: "١٥ دقيقة",
+        title: "إتقان العمل والأمانة المهنية فريضة شرعية وواجب وطني",
+        summary: "تأصيل قيمة الإتقان والإحسان في العمل، والتحذير من الغش والتقصير وإهدار الوقت والمال العام.",
+        outline: [
+          "العملُ الصالحُ المتقَنُ عبادةٌ يؤجرُ عليها المسلم",
+          "الهديُ النبويُّ في ترسيخِ ثقافةِ الإتقانِ والجودة",
+          "الأمانةُ المهنيةُ وحفظُ أوقاتِ العملِ والمالِ العام",
+          "أثرُ الإتقانِ في عمارةِ الأرضِ ورفعةِ الأوطان"
+        ],
+        part1: [
+          "الحمدُ للهِ الذي أمرَ بعمارةِ الأرضِ وإحسانِ العمل، فقال سبحانه: ﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ﴾، وأشهدُ أنْ لا إلهَ إلا اللهُ وحدَه لا شريكَ له، وأشهدُ أنَّ محمداً عبدُه ورسولُه، القائلُ: «إنَّ اللهَ تعالى يُحِبُّ إذا عَمِلَ أحدُكم عملاً أنْ يُتْقِنَهُ».",
+          "أيها الكرام: لا يكتفي الإسلامُ بمجردِ أداءِ العملِ كيفما اتفق، بل يرتقي به إلى درجةِ الإتقانِ والإحسان، ويعتبرُ استشعارَ رقابةِ اللهِ في المهنةِ أعظمَ دافعٍ للجودةِ والنزاهة؛ فالطبيبُ والمهندسُ والمعلمُ والصانعُ والموظفُ كلٌّ منهم على ثغرٍ من ثغورِ الأمة.",
+          "وإنَّ من تمامِ الأمانةِ المهنيةِ الوفاءَ بوقتِ العملِ المخصص، وتيسيرَ مصالحِ الناسِ دون تعطيلٍ أو تباطؤ، وتجنبَ الغشِّ في السلعِ والخدمات، فقد حذَّر النبيُّ ﷺ قائلاً: «مَنْ غَشَّنا فليسَ منَّا»."
+        ],
+        part2: [
+          "الحمدُ للهِ ربِّ العالمين، والصلاةُ والسلامُ على أشرفِ المرسلين سيدِنا محمدٍ وعلى آلهِ وصحبهِ أجمعين.",
+          "عبادَ الله: لنغرسْ في أبنائنا حبَّ العملِ الشريفِ واحترامَ كلِّ حرفةٍ نافعة، ولنتذكرْ أنَّ نهضةَ الأممِ لا تقومُ بالأماني، بل بسواعدِ المخلصين الذين يراقبون اللهَ في أعمالهم، ويؤدون واجبهم بأمانةٍ وإخلاص.",
+          "اللهم باركْ لنا في أرزاقنا وأعمالنا، ووفقنا لما تحبُّ وترضى، واكفنا بحلالك عن حرامك، وأغننا بفضلك عمن سواك، واحفظْ أوطانَنا من كلِّ سوءٍ ومكروه."
+        ]
+      },
+      {
+        id: "k3", category: "الأسرة والمجتمع", duration: "١٥ دقيقة",
+        title: "بر الوالدين وصلة الأرحام وأثرهما في البركة واستقرار الأسرة",
+        summary: "فضل الإحسان إلى الوالدين في الحياة وبعد الممات، وأثر صلة الرحم في سعة الرزق وبركة العمر.",
+        outline: [
+          "قرنُ اللهِ تعالى برَّ الوالدين بتوحيدهِ وعبادته",
+          "صورٌ عمليةٌ لبرِّ الوالدين في زمنِ الانشغال",
+          "صلةُ الرحمِ سببٌ لبسطِ الرزقِ والبركةِ في الأثر",
+          "دورُ الأسرةِ المترابطةِ في حمايةِ الأبناءِ والمجتمع"
+        ],
+        part1: [
+          "الحمدُ للهِ الذي جعلَ الإحسانَ للوالدينِ قرينَ عبادته، فقال جلَّ شأنُه: ﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾، وأشهدُ أنْ لا إلهَ إلا اللهُ وحدَه لا شريكَ له، وأشهدُ أنَّ محمداً عبدُه ورسولُه.",
+          "أيها المؤمنون: إنَّ برَّ الوالدين بابٌ عظيمٌ من أبوابِ الجنة، لا يقتصرُ على الإنفاقِ الماديِّ فحسب، بل جوهرُه اللطفُ في القول، وخفضُ جناحِ الذلِّ من الرحمة، والجلوسُ معهما، وإدخالُ السرورِ على قلبيهما، والدعاءُ لهما في الحياةِ وبعد الممات.",
+          "وكذلك صلةُ الأرحامِ التي جعلها النبيُّ ﷺ سبباً للبركةِ في الرزقِ والعمر، فقال: «مَنْ أحبَّ أنْ يُبْسَطَ لهُ في رزقهِ، ويُنْسَأَ لهُ في أثرهِ، فَلْيَصِلْ رَحِمَهُ»، وليس الواصلُ بالمكافئ، وإنما الواصلُ الذي إذا قُطِعت رحمُه وصلها."
+        ],
+        part2: [
+          "الحمدُ للهِ ربِّ العالمين، والصلاةُ والسلامُ على نبيِّ الرحمةِ والهدى محمدٍ ﷺ وعلى آلهِ وصحبهِ أجمعين.",
+          "عبادَ الله: تفقدوا آباءكم وأمهاتكم وأرحامكم اليوم قبل غد، وبادروا بالاتصال والزيارة والصفح عن الزلات؛ فإنَّ في ذلك طمأنينةَ النفوسِ وصلاحَ الذريةِ وبركةَ البيوت.",
+          "اللهم اغفرْ لآبائنا وأمهاتنا، وارحمْهم كما ربَّونا صغاراً، وألفْ بين قلوبنا، وأصلحْ ذاتَ بيننا، وباركْ لنا في أهلينا وأبنائنا."
+        ]
+      },
+      {
+        id: "k4", category: "العبادات والمناسبات", duration: "١٢ دقيقة",
+        title: "اغتنام الأوقات والمواسم الفاضلة في الطاعة والعمل الصالح",
+        summary: "قيمة الوقت في الإسلام وكيفية استثمار الأيام المباركة والعمر في الباقيات الصالحات.",
+        outline: [
+          "قسمُ اللهِ تعالى بالزمنِ تنبيهاً لعظمِ قدره",
+          "المسؤوليةُ عن العمرِ والشبابِ يومَ القيامة",
+          "المداومةُ على العملِ الصالحِ وإن قلّ",
+          "كيف نُصلحُ يومنا بوردٍ ثابتٍ من الذكرِ والقرآن"
+        ],
+        part1: [
+          "الحمدُ للهِ الذي خلقَ الزمانَ وفضَّل بعضَه على بعض، وأقسمَ به في كتابهِ العزيزِ فقال: ﴿وَالْعَصْرِ * إِنَّ الْإِنسَانَ لَفِي خُسْرٍ * إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ﴾، والصلاةُ والسلامُ على رسولِ اللهِ ﷺ.",
+          "أيها المسلمون: الوقتُ هو رأسُ مالِ الإنسانِ الحقيقي، وما من يومٍ ينشقُّ فجرُه إلا وينادي: يا ابنَ آدمَ أنا خلقٌ جديدٌ وعلى عملك شهيدٌ فاغتنمني. وقد نبَّه النبيُّ ﷺ إلى خطورةِ الغفلةِ فقال: «نعمتانِ مغبونٌ فيهما كثيرٌ من الناس: الصحةُ والفراغ».",
+          "والفائزُ حقاً مَنْ بادرَ الأوقاتَ بالأعمالِ الصالحةِ المتنوعة: تلاوةِ قرآن، وذكرٍ لله، وإتقانِ عمل، وقضاءِ حاجةِ محتاج، وبرِّ والدين، وعلمٍ نافع."
+        ],
+        part2: [
+          "الحمدُ للهِ على نعمهِ الظاهرةِ والباطنة، والصلاةُ والسلامُ على سيدِنا محمدٍ وعلى آلهِ وصحبهِ أجمعين.",
+          "عبادَ الله: لنحاسبْ أنفسنا على ساعاتِ يومنا، ولنجعلْ لأنفسنا ورداً ثابتاً لا نتركه؛ فإنَّ أحبَّ الأعمالِ إلى اللهِ أدومُها وإن قلّ.",
+          "اللهم باركْ لنا في أوقاتنا وأعمارنا، وأعنَّا على ذكرك وشكرك وحسنِ عبادتك، واختمْ بالباقياتِ الصالحاتِ أعمالَنا."
+        ]
+      },
+      {
+        id: "k5", category: "الأسرة والمجتمع", duration: "١٥ دقيقة",
+        title: "التكافل الاجتماعي وجبر الخواطر في الهدي النبوي",
+        summary: "دور الصدقة وجبر الخواطر وتفريج الكربات في ترسيخ المودة والتراحم بين أفراد المجتمع.",
+        outline: [
+          "المجتمعُ المسلمُ كالجسدِ الواحدِ في التراحم",
+          "جبرُ الخواطرِ عبادةٌ عظيمةٌ يسيرةُ الكلفة",
+          "فضلُ قضاءِ حوائجِ الناسِ وتفريجِ كربهم",
+          "صورٌ عمليةٌ للتكافلِ في الحيِّ والعمل"
+        ],
+        part1: [
+          "الحمدُ للهِ الذي جعلَ المؤمنين إخوةً متحابين، وأمرَ بالتعاونِ على البرِّ والتقوى، فقال سبحانه: ﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾، والصلاةُ والسلامُ على الرحمةِ المهداةِ محمدٍ ﷺ.",
+          "أيها الأحبة: إنَّ من أعظمِ مقاصدِ الشريعةِ بناءَ مجتمعٍ متكافلٍ لا يبيتُ فيه فقيرٌ جائعاً ولا مكسورٌ وحيداً؛ وقد صوَّر النبيُّ ﷺ ذلك بقوله: «مَثَلُ المؤمنين في توادِّهم وتراحمِهم وتعاطفِهم مَثَلُ الجسدِ إذا اشتكى منه عضوٌ تداعى له سائرُ الجسدِ بالسهرِ والحمّى».",
+          "وليس التكافلُ بالمالِ وحده، بل يمتدُّ إلى جبرِ الخواطرِ بالكلمةِ الحانية، وزيارةِ المريض، ومواساةِ المهموم، والسعيِ في حاجةِ الضعيف، فقد قال ﷺ: «أحبُّ الناسِ إلى اللهِ أنفعُهم للناس، وأحبُّ الأعمالِ إلى اللهِ سرورٌ تُدخله على مسلم»."
+        ],
+        part2: [
+          "الحمدُ للهِ ربِّ العالمين، والصلاةُ والسلامُ على أشرفِ الخلقِ أجمعين.",
+          "عبادَ الله: تفقدوا جيرانكم وذوي الحاجة من حولكم، وتصدقوا مما رزقكم الله بسترٍ وكرامةٍ تحفظُ ماءَ وجهِ المحتاج؛ فإنَّ صنائعَ المعروفِ تقي مصارعَ السوء.",
+          "اللهم اجعلنا مفاتيحَ للخيرِ مغاليقَ للشر، واجبرْ كسرَ المنكسرين، وفرِّجْ همَّ المهمومين، واشفِ مرضانا ومرضى المسلمين."
+        ]
+      },
+      {
+        id: "k6", category: "الأخلاق والتزكية", duration: "١٤ دقيقة",
+        title: "حفظ اللسان وضبط الكلمة في زمن التواصل الرقمي",
+        summary: "مسؤولية الكلمة المنطوقة والمكتوبة، ووجوب التثبت قبل النشر، واجتناب الغيبة والشائعات.",
+        outline: [
+          "خطورةُ الكلمةِ في القرآنِ الكريمِ والسنةِ النبوية",
+          "واجبُ التثبتِ قبلَ نقلِ الأخبارِ ونشرِ الشائعات",
+          "تحريمُ الغيبةِ والتنمرِ والخوضِ في الأعراض",
+          "توظيفُ المنصاتِ الرقميةِ في نشرِ الخيرِ والعلم"
+        ],
+        part1: [
+          "الحمدُ للهِ العليمِ الخبير، القائلِ في محكمِ التنزيل: ﴿مَا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ﴾، والصلاةُ والسلامُ على نبيِّنا محمدٍ ﷺ القائلِ: «مَنْ كانَ يؤمنُ باللهِ واليومِ الآخرِ فَلْيَقُلْ خيراً أو لِيَصْمُتْ».",
+          "عبادَ الله: لقد اتسعَ مفهومُ اللسانِ في عصرنا ليشملَ ما تخطُّه الأصابعُ وتنشرُه الهواتفُ في لحظةٍ واحدةٍ ليصلَ إلى الآلاف؛ ولذلك كان التثبتُ فريضةً شرعيةً قبل المشاركةِ أو التعليق، قال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا﴾.",
+          "وإنَّ من أعظمِ أسبابِ استقامةِ القلبِ صيانةَ اللسانِ والقلمِ عن الغيبةِ والنميمةِ والسخريةِ وترويجِ الشائعات؛ فإنَّ الكلمةَ الطيبةَ تبني وتُصلح، والكلمةَ الطائشةَ تهدمُ وتُفرق."
+        ],
+        part2: [
+          "الحمدُ للهِ وكفى، وسلامٌ على عبادهِ الذين اصطفى.",
+          "أيها المؤمنون: اجعلوا صفحاتكم ومجالسكم منابرَ للخيرِ والهدوءِ والرفق، وتذكروا أنَّ كلَّ حرفٍ نكتبهُ أو ننطقهُ محفوظٌ في صحائفنا يومَ نلقى الله.",
+          "اللهم احفظْ ألسنتنا من الزلل، وقلوبنا من الغلِّ والحسد، واهدنا سبلَ السلام."
+        ]
+      },
+      {
+        id: "k7", category: "العمل والبناء", duration: "١٥ دقيقة",
+        title: "الصدق والأمانة وفضيلة الكسب الحلال",
+        summary: "تحري الحلال في المعاملات والبيع والشراء، وأثر الصدق والبيان في نزول البركة وقبول الدعاء.",
+        outline: [
+          "منزلةُ التاجرِ الصدوقِ الأمينِ في الإسلام",
+          "الصدقُ والبيانُ سببٌ لمحقِ الغشِّ ونزولِ البركة",
+          "أثرُ الكسبِ الحلالِ في إجابةِ الدعاءِ وصلاحِ الذرية",
+          "ضوابطُ البيعِ والشراءِ والتعاملِ الماليِّ النزيه"
+        ],
+        part1: [
+          "الحمدُ للهِ الرزاقِ ذي القوةِ المتين، القائلِ في كتابهِ الكريم: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِن طَيِّبَاتِ مَا رَزَقْنَاكُمْ وَاشْكُرُوا لِلَّهِ﴾، والصلاةُ والسلامُ على الصادقِ الأمينِ محمدٍ ﷺ.",
+          "أيها المؤمنون: إنَّ تحريَ الرزقِ الحلالِ الطيبِ أصلٌ عظيمٌ من أصولِ الاستقامة، وقد بشَّر النبيُّ ﷺ أهلَ الصدقِ في البيعِ والتجارةِ فقال: «التاجرُ الصدوقُ الأمينُ مع النبيين والصديقين والشهداء»، وقال: «فإنْ صدقا وبيَّنا بُورِك لهما في بيعهما، وإنْ كتما وكذبا مُحِقت بركةُ بيعهما».",
+          "والسماحةُ في البيعِ والشراءِ والوفاءُ بالعهودِ والبعدُ عن الاحتكارِ واستغلالِ حاجاتِ الناسِ من علاماتِ الإيمانِ الصادقِ التي تجلبُ البركةَ في المالِ والأهل."
+        ],
+        part2: [
+          "الحمدُ للهِ ربِّ العالمين، والصلاةُ والسلامُ على سيدِ المرسلين.",
+          "عبادَ الله: طيِّبوا مطاعمكم ومكاسبكم تُستجبْ دعواتكم، وارضوا بقسمةِ اللهِ مع السعيِ الجادِّ الأمين؛ فإنَّ القليلَ المباركَ خيرٌ من الكثيرِ المنزوعِ البركة.",
+          "اللهم ارزقنا رزقاً حلالاً طيباً مباركاً فيه، وباركْ لنا فيما أعطيتنا، واصرفْ عنا الحرامَ والشبهات."
+        ]
+      },
+      {
+        id: "k8", category: "العبادات والمناسبات", duration: "١٤ دقيقة",
+        title: "الصلاة عماد الدين وأثرها في طمأنينة النفس وتهذيب السلوك",
+        summary: "مكانة الصلاة في الإسلام، ومعنى الخشوع فيها، ودورها في تفريج الهموم وبث السكينة.",
+        outline: [
+          "الصلاةُ صلةُ العبدِ بربهِ وأولُ ما يُحاسبُ عليه",
+          "كيف نحققُ الخشوعَ وحضورَ القلبِ في الصلاة",
+          "الصلاةُ ملاذٌ للسكينةِ عندَ الشدائدِ والهموم",
+          "تعهدُ الأبناءِ والأسرةِ بالمحافظةِ على الصلاة"
+        ],
+        part1: [
+          "الحمدُ للهِ الذي جعلَ الصلاةَ قرةَ عينِ المؤمنين، فقال سبحانه: ﴿وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾، والصلاةُ والسلامُ على نبيِّنا محمدٍ ﷺ الذي كان يقولُ: «أرحْنا بها يا بلال».",
+          "أيها المؤمنون: الصلاةُ هي عمادُ الدينِ والفارقةُ بين الإيمانِ والغفلة، شُرعتْ لتكونَ محطةَ راحةٍ وطمأنينةٍ تتجددُ خمسَ مراتٍ في اليوم، تغسلُ أدرانَ القلوبِ وتُعينُ المؤمنَ على أعباءِ الحياة، قال تعالى: ﴿وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ﴾.",
+          "وإنَّ روحَ الصلاةِ هو الخشوعُ وتدبرُ الآياتِ والأذكارِ والاطمئنانُ في الركوعِ والسجود، وأداءُ الصلاةِ في وقتها مع الجماعةِ قدرَ الاستطاعة."
+        ],
+        part2: [
+          "الحمدُ للهِ حمداً يليقُ بجلالِ وجههِ وعظيمِ سلطانه، والصلاةُ والسلامُ على رسولِ اللهِ ﷺ.",
+          "عبادَ الله: حافظوا على صلواتكم، وأمُروا أهليكم بها برفقٍ ومحبةٍ وقدوةٍ حسنة، قال تعالى: ﴿وَأْمُرْ أَهْلَكَ بِالصَّلَاةِ وَاصْطَبِرْ عَلَيْهَا﴾.",
+          "اللهم اجعلنا مقيمي الصلاةِ ومن ذرياتنا ربَّنا وتقبلْ دعاء، واجعلْ قرةَ أعيننا في الصلاةِ وذكرك وتلاوةِ كتابك."
+        ]
+      }
+    ];
 
     // ==============================
     // 2. SEEDED 12 SAMPLE FATWAS
@@ -2180,7 +2445,11 @@
       loadedHadiths: [],
       hadithVisibleCount: 20,
       hadithSearchQuery: "",
-      savedHadiths: JSON.parse(localStorage.getItem("manara_saved_hadiths") || "[]")
+      savedHadiths: JSON.parse(localStorage.getItem("manara_saved_hadiths") || "[]"),
+      khutbahCat: "all",
+      khutbahQuery: "",
+      currentKhutbah: null,
+      khutbahFontSize: 18
     };
 
     function initAzkarCounts() {
@@ -2308,7 +2577,7 @@
     // ==============================
     function normalizeRoute(raw) {
       const clean = (raw || "/").replace(/^#/, "").split("?")[0] || "/";
-      if (["/", "/quran", "/hadith", "/fatwa", "/articles", "/azkar"].includes(clean)) return clean;
+      if (["/", "/quran", "/hadith", "/khutbah", "/fatwa", "/articles", "/azkar"].includes(clean)) return clean;
       return "/";
     }
 
@@ -2355,6 +2624,7 @@
       const ql = q.toLowerCase();
       const matchedSurahs = SURAHS.filter(s => s.name.includes(q) || s.englishName.toLowerCase().includes(ql) || String(s.number) === q).slice(0, 4);
       const matchedBooks = HADITH_BOOKS.filter(b => b.title.includes(q) || b.author.includes(q) || b.id.includes(ql)).slice(0, 4);
+      const matchedKhutbahs = KHUTBAHS.filter(k => k.title.includes(q) || k.summary.includes(q) || k.category.includes(q)).slice(0, 3);
       const matchedFatwas = FATWAS.filter(f => f.title.includes(q) || f.question.includes(q) || f.category.includes(q)).slice(0, 4);
       const matchedArticles = ARTICLES.filter(a => a.title.includes(q) || a.excerpt.includes(q) || a.category.includes(q)).slice(0, 3);
 
@@ -2366,6 +2636,10 @@
       if (matchedBooks.length) {
         html += `<div class="search-group-label">كتب الحديث الشريف</div>`;
         html += matchedBooks.map(b => `<button class="search-item" data-jump="hadithBook" data-id="${b.id}"><span>${b.title}</span><span class="badge badge-gold">${b.count}</span></button>`).join("");
+      }
+      if (matchedKhutbahs.length) {
+        html += `<div class="search-group-label">خطب الجمعة</div>`;
+        html += matchedKhutbahs.map(k => `<button class="search-item" data-jump="khutbah" data-id="${k.id}"><span>${k.title}</span><span class="badge badge-emerald">${k.category}</span></button>`).join("");
       }
       if (matchedFatwas.length) {
         html += `<div class="search-group-label">الفتاوى</div>`;
@@ -2395,6 +2669,9 @@
       } else if (type === "hadithBook") {
         navigate("/hadith");
         openHadithBook(id);
+      } else if (type === "khutbah") {
+        navigate("/khutbah");
+        openKhutbahReader(id);
       } else if (type === "fatwa") {
         navigate("/fatwa");
         state.fatwaCat = "all";
@@ -3355,6 +3632,106 @@
     });
 
     // ==============================
+    // 10D. FRIDAY SERMONS (KHUTBAHS)
+    // ==============================
+    function renderKhutbahGrid() {
+      const grid = document.getElementById("khutbahGrid");
+      const q = state.khutbahQuery.trim();
+      const list = KHUTBAHS.filter(k => {
+        if (state.khutbahCat !== "all" && k.category !== state.khutbahCat) return false;
+        if (q && !(k.title.includes(q) || k.summary.includes(q) || k.outline.some(o => o.includes(q)))) return false;
+        return true;
+      });
+      if (!list.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;">لا توجد خطب مطابقة لعبارة البحث.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(k => `
+        <article class="card card-clickable article-card" data-khutbah-id="${k.id}">
+          <div>
+            <div class="article-accent"></div>
+            <div class="fatwa-meta">
+              <span class="badge badge-emerald">${k.category}</span>
+              <span class="badge badge-gold">منهج وزارة الأوقاف • ${k.duration}</span>
+            </div>
+            <h3 style="margin:6px 0;">${k.title}</h3>
+            <p>${k.summary}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--text-muted);padding-top:10px;border-top:1px solid var(--border);">
+            <span>${toArabicDigits(k.outline.length)} عناصر رئيسية • خطبتان + دعاء</span>
+            <span style="color:var(--emerald-900);font-weight:700;">قراءة وطباعة ←</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openKhutbahReader(id) {
+      const k = KHUTBAHS.find(x => x.id === id);
+      if (!k) return;
+      state.currentKhutbah = k;
+      document.getElementById("khutbahListPanel").style.display = "none";
+      document.getElementById("khutbahReaderPanel").style.display = "block";
+      document.getElementById("kReaderBadges").innerHTML = `
+        <span class="badge badge-emerald">${k.category}</span>
+        <span class="badge badge-gold">خطبة منبرية جاهزة • ${k.duration}</span>
+      `;
+      document.getElementById("kReaderTitle").textContent = k.title;
+      document.getElementById("kReaderMeta").textContent = "مُعدَّة وفق البنية المنبرية المعتمدة لوزارة الأوقاف (الخطبة الأولى، الخطبة الثانية، الدعاء الختامي)";
+      document.getElementById("kReaderOutline").innerHTML = `
+        <strong style="display:block;margin-bottom:6px;color:var(--emerald-900);">عناصر الخطبة الرئيسية:</strong>
+        <ul class="hint-list">${k.outline.map(o => `<li>${o}</li>`).join("")}</ul>
+      `;
+      document.getElementById("kReaderBody").innerHTML = `
+        <div class="khutbah-part-title">الخطبة الأولى</div>
+        ${k.part1.map(p => `<p style="margin:0 0 14px;">${p}</p>`).join("")}
+        <div class="khutbah-part-title">الخطبة الثانية والدعاء</div>
+        ${k.part2.map(p => `<p style="margin:0 0 14px;">${p}</p>`).join("")}
+      `;
+      document.getElementById("kReaderBody").style.setProperty("--khutbah-size", `${state.khutbahFontSize}px`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("khutbahGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-khutbah-id]");
+      if (card) openKhutbahReader(card.dataset.khutbahId);
+    });
+    document.getElementById("khutbahSearchInput").addEventListener("input", (e) => {
+      state.khutbahQuery = e.target.value;
+      renderKhutbahGrid();
+    });
+    document.getElementById("khutbahCategoryPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      state.khutbahCat = btn.dataset.kcat;
+      document.querySelectorAll("#khutbahCategoryPills .pill").forEach(p => p.classList.toggle("active", p === btn));
+      renderKhutbahGrid();
+    });
+    document.getElementById("backToKhutbahsBtn").addEventListener("click", () => {
+      document.getElementById("khutbahReaderPanel").style.display = "none";
+      document.getElementById("khutbahListPanel").style.display = "block";
+    });
+    document.getElementById("kFontIncBtn").addEventListener("click", () => {
+      state.khutbahFontSize = Math.min(30, state.khutbahFontSize + 2);
+      document.getElementById("kReaderBody").style.setProperty("--khutbah-size", `${state.khutbahFontSize}px`);
+    });
+    document.getElementById("kFontDecBtn").addEventListener("click", () => {
+      state.khutbahFontSize = Math.max(14, state.khutbahFontSize - 2);
+      document.getElementById("kReaderBody").style.setProperty("--khutbah-size", `${state.khutbahFontSize}px`);
+    });
+    document.getElementById("copyKhutbahBtn").addEventListener("click", () => {
+      const k = state.currentKhutbah;
+      if (!k) return;
+      const fullText = `${k.title}\n\nالعناصر:\n- ${k.outline.join("\n- ")}\n\nالخطبة الأولى:\n${k.part1.join("\n\n")}\n\nالخطبة الثانية:\n${k.part2.join("\n\n")}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(fullText).catch(() => {});
+      const btn = document.getElementById("copyKhutbahBtn");
+      btn.textContent = "تم النسخ ✓";
+      setTimeout(() => { btn.textContent = "نسخ الخطبة"; }, 1500);
+    });
+    document.getElementById("printKhutbahBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // ==============================
     // 11. FATWA CENTER
     // ==============================
     function renderFatwas(autoExpandId = null) {
@@ -3594,6 +3971,7 @@
     // Initial renders
     renderSurahGrid();
     renderHadithBooksGrid();
+    renderKhutbahGrid();
     renderFatwas();
     renderSavedTickets();
     renderArticles();
