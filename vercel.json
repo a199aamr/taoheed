@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/quran", "destination": "/index.html" },
+    { "source": "/fatwa", "destination": "/index.html" },
+    { "source": "/articles", "destination": "/index.html" },
+    { "source": "/azkar", "destination": "/index.html" }
+  ]
+}
