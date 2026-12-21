@@ -1185,13 +1185,109 @@
       padding: 0 6px;
     }
 
+    /* Hadith Library */
+    .hadith-book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hadith-book-card:hover {
+      border-color: var(--gold-500);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hadith-reader-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .hadith-chapters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      max-height: 72vh;
+      overflow-y: auto;
+      position: sticky;
+      top: 86px;
+    }
+
+    .chapter-btn {
+      width: 100%;
+      text-align: right;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      transition: all 0.12s ease;
+    }
+
+    .chapter-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+
+    .chapter-btn.active {
+      background: #064e3b;
+      color: #ffffff;
+      border-color: var(--gold-500);
+      font-weight: 700;
+    }
+
+    .hadith-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hadith-text {
+      font-family: var(--font-quran);
+      font-size: 1.48rem;
+      line-height: 2.15;
+      color: var(--text);
+      margin: 10px 0 14px;
+    }
+
+    .hadith-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
     /* Responsive */
     @media (max-width: 980px) {
       .hero-content { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3, .surah-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fatwa-layout { grid-template-columns: 1fr; }
-      .form-panel { position: static; }
+      .fatwa-layout, .hadith-reader-layout { grid-template-columns: 1fr; }
+      .form-panel, .hadith-chapters-panel { position: static; max-height: 260px; }
     }
 
     @media (max-width: 680px) {
@@ -1249,6 +1345,7 @@
       <nav class="nav-links" id="mainNav" aria-label="التنقل الرئيسي">
         <a class="nav-link active" href="#/" data-route="/">الرئيسية</a>
         <a class="nav-link" href="#/quran" data-route="/quran">القرآن الكريم</a>
+        <a class="nav-link" href="#/hadith" data-route="/hadith">الحديث الشريف</a>
         <a class="nav-link" href="#/fatwa" data-route="/fatwa">مركز الفتوى</a>
         <a class="nav-link" href="#/articles" data-route="/articles">المقالات</a>
         <a class="nav-link" href="#/azkar" data-route="/azkar">الأذكار</a>
@@ -1262,7 +1359,7 @@
               <line x1="20" y1="20" x2="16.2" y2="16.2" />
             </svg>
           </span>
-          <input type="search" id="globalSearchInput" placeholder="ابحث في السور، الفتاوى، والمقالات..." autocomplete="off" aria-label="البحث الشامل" />
+          <input type="search" id="globalSearchInput" placeholder="ابحث في السور، كتب الحديث، الفتاوى، والمقالات..." autocomplete="off" aria-label="البحث الشامل" />
           <div class="search-dropdown" id="globalSearchDropdown" role="listbox"></div>
         </div>
         <button class="icon-btn" id="themeToggleBtn" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
@@ -1296,8 +1393,9 @@
             <p>تصميم عربي أصيل يجمع بين صفاء القراءة القرآنية بالرسم العثماني، وسرعة الوصول إلى الفتاوى المصنفة، والأذكار اليومية التفاعلية.</p>
             <div class="hero-actions">
               <a href="#/quran" data-route="/quran" class="btn btn-gold">تصفح المصحف الشريف</a>
-              <a href="#/fatwa" data-route="/fatwa" class="btn btn-outline-light">مركز الفتوى وأرسل سؤالك</a>
-              <a href="#/azkar" data-route="/azkar" class="btn btn-outline-light">أذكار الصباح والمساء</a>
+              <a href="#/hadith" data-route="/hadith" class="btn btn-outline-light">موسوعة الحديث الشريف</a>
+              <a href="#/fatwa" data-route="/fatwa" class="btn btn-outline-light">مركز الفتوى</a>
+              <a href="#/azkar" data-route="/azkar" class="btn btn-outline-light">الأذكار</a>
             </div>
           </div>
           <div class="hero-verse-card">
@@ -1314,15 +1412,15 @@
           <h3>القرآن الكريم</h3>
           <p>فهرس السور الـ ١١٤ بالرسم العثماني، بحث وتصفية مكي ومدني، تحكم بالخط وحفظ المرجعية.</p>
         </a>
+        <a class="card card-clickable" href="#/hadith" data-route="/hadith">
+          <div class="pillar-icon">حديث</div>
+          <h3>الحديث الشريف</h3>
+          <p>صحيح البخاري ومسلم والسنن الأربعة وموطأ مالك والأربعون النووية بنصوص عربية أصلية حية.</p>
+        </a>
         <a class="card card-clickable" href="#/fatwa" data-route="/fatwa">
           <div class="pillar-icon">فتوى</div>
           <h3>مركز الفتوى</h3>
           <p>فتاوى مصنفة في العقيدة والفقه والمعاملات والأسرة مع نموذج إرسال سؤال برقم تذكرة.</p>
-        </a>
-        <a class="card card-clickable" href="#/articles" data-route="/articles">
-          <div class="pillar-icon">مقال</div>
-          <h3>المقالات الشرعية</h3>
-          <p>قراءات معرفية وتزكوية مرتبة مع وقت القراءة والوسوم الموضوعية.</p>
         </a>
         <a class="card card-clickable" href="#/azkar" data-route="/azkar">
           <div class="pillar-icon">ذكر</div>
@@ -1405,6 +1503,60 @@
           <div class="reader-bar" style="margin-top:24px;margin-bottom:0;padding-top:16px;padding-bottom:0;border-bottom:0;border-top:1px solid var(--border);">
             <button class="btn btn-secondary" id="prevSurahBtn">السورة السابقة</button>
             <button class="btn btn-secondary" id="nextSurahBtn">السورة التالية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HADITH VIEW -->
+    <section class="view" id="view-hadith" data-view="/hadith">
+      <div id="hadithBooksPanel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">موسوعة الحديث الشريف — الكتب الصحيحة والسنن</h2>
+            <p class="section-sub">نصوص عربية كاملة وحية من صحيح البخاري ومسلم والسنن الأربعة وموطأ مالك والأربعون النووية والقدسية.</p>
+          </div>
+          <div class="filter-pills" id="hadithMainTabs">
+            <button class="pill active" data-htab="books">كتب الحديث (٩)</button>
+            <button class="pill" data-htab="saved">الأحاديث المحفوظة (<span id="savedHadithCount">٠</span>)</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="hadithBooksGrid"></div>
+        <div id="savedHadithsPanel" style="display:none;"></div>
+      </div>
+
+      <div id="hadithReaderPanel" style="display:none;">
+        <div class="reader-bar" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="backToHadithBooksBtn">→ العودة لكتب الحديث</button>
+            <div>
+              <strong id="activeHadithBookTitle" style="font-size:1.1rem;color:var(--emerald-900);">صحيح البخاري</strong>
+              <div id="activeHadithBookAuthor" style="font-size:0.78rem;color:var(--text-muted);"></div>
+            </div>
+          </div>
+          <form id="jumpHadithForm" style="display:flex;align-items:center;gap:8px;">
+            <input type="number" id="jumpHadithNumber" min="1" placeholder="رقم الحديث..." style="width:130px;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface-alt);font-size:0.86rem;" />
+            <button type="submit" class="btn btn-primary" style="padding:8px 14px;font-size:0.85rem;">انتقال</button>
+          </form>
+        </div>
+
+        <div class="hadith-reader-layout">
+          <aside class="hadith-chapters-panel" id="hadithChaptersPanel">
+            <div style="font-weight:800;font-size:0.92rem;margin-bottom:8px;color:var(--emerald-900);">أبواب وكتب المصنَّف</div>
+            <input type="search" id="chapterFilterInput" placeholder="تصفية الأبواب..." style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-alt);font-size:0.82rem;margin-bottom:10px;" />
+            <div id="hadithChaptersList"></div>
+          </aside>
+
+          <div>
+            <div class="toolbar" style="margin-bottom:14px;">
+              <div class="search-box">
+                <input type="search" id="hadithTextSearchInput" placeholder="ابحث داخل أحاديث الباب الحالي..." />
+              </div>
+              <div id="hadithChapterMeta" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;"></div>
+            </div>
+            <div id="hadithListContainer"></div>
+            <div id="hadithPagination" style="text-align:center;margin-top:12px;"></div>
           </div>
         </div>
       </div>
@@ -1529,6 +1681,7 @@
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="#/" data-route="/">الرئيسية</a>
         <a href="#/quran" data-route="/quran">القرآن الكريم</a>
+        <a href="#/hadith" data-route="/hadith">الحديث الشريف</a>
         <a href="#/fatwa" data-route="/fatwa">مركز الفتوى</a>
         <a href="#/articles" data-route="/articles">المقالات</a>
         <a href="#/azkar" data-route="/azkar">الأذكار</a>
@@ -1612,6 +1765,76 @@
         "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
         "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",
         "مِنَ الْجِنَّةِ وَالنَّاسِ"
+      ]
+    };
+
+    // ==============================
+    // 1B. AUTHENTIC HADITH BOOKS (fawazahmed0/hadith-api@1)
+    // ==============================
+    const HADITH_API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1";
+    const HADITH_BOOKS = [
+      {
+        id: "bukhari", edition: "ara-bukhari", title: "صحيح البخاري",
+        author: "الإمام محمد بن إسماعيل البخاري (ت ٢٥٦ هـ)",
+        count: "٧٥٦٣ حديثاً", badge: "أصح الكتب بعد القرآن", singleFile: false,
+        desc: "الجامع المسند الصحيح المختصر من أمور رسول الله ﷺ وسننه وأيامه."
+      },
+      {
+        id: "muslim", edition: "ara-muslim", title: "صحيح مسلم",
+        author: "الإمام مسلم بن الحجاج النيسابوري (ت ٢٦١ هـ)",
+        count: "٧٤٥٣ حديثاً", badge: "الصحيحان", singleFile: false,
+        desc: "ثاني أصح كتب السنة النبوية، مرتب على الكتب والأبواب الفقهية بدقة."
+      },
+      {
+        id: "abudawud", edition: "ara-abudawud", title: "سنن أبي داود",
+        author: "الإمام سليمان بن الأشعث السجستاني (ت ٢٧٥ هـ)",
+        count: "٥٢٧٤ حديثاً", badge: "السنن الأربعة", singleFile: false,
+        desc: "من أعظم مصادر أحاديث الأحكام الفقهية والعبادات والمعاملات."
+      },
+      {
+        id: "tirmidhi", edition: "ara-tirmidhi", title: "جامع الترمذي",
+        author: "الإمام محمد بن عيسى الترمذي (ت ٢٧٩ هـ)",
+        count: "٣٩٥٦ حديثاً", badge: "السنن الأربعة", singleFile: false,
+        desc: "يجمع أحاديث الأحكام والآداب والرقائق مع بيان درجات الأحاديث."
+      },
+      {
+        id: "nasai", edition: "ara-nasai", title: "سنن النسائي",
+        author: "الإمام أحمد بن شعيب النسائي (ت ٣٠٣ هـ)",
+        count: "٥٧٥٨ حديثاً", badge: "السنن الأربعة", singleFile: false,
+        desc: "السنن الصغرى (المجتبى)، يتميز بدقة شرطه في الرجال والأسانيد."
+      },
+      {
+        id: "ibnmajah", edition: "ara-ibnmajah", title: "سنن ابن ماجه",
+        author: "الإمام محمد بن يزيد القزويني (ت ٢٧٣ هـ)",
+        count: "٤٣٤١ حديثاً", badge: "الكتب الستة", singleFile: false,
+        desc: "سادس الكتب الستة في الحديث الشريف، بحسن ترتيب وتبويب واضح."
+      },
+      {
+        id: "malik", edition: "ara-malik", title: "موطأ الإمام مالك",
+        author: "الإمام مالك بن أنس إمام دار الهجرة (ت ١٧٩ هـ)",
+        count: "١٨٥٨ حديثاً", badge: "المسانيد والموطآت", singleFile: false,
+        desc: "من أقدم المصنفات الحديثية الفقهية وعمل أهل المدينة."
+      },
+      {
+        id: "nawawi", edition: "ara-nawawi", title: "الأربعون النووية",
+        author: "الإمام يحيى بن شرف النووي (ت ٦٧٦ هـ)",
+        count: "٤٢ حديثاً", badge: "جوامع الكلم", singleFile: true,
+        desc: "اثنان وأربعون حديثاً جامعة لقواعد الإسلام وأصول الدين."
+      },
+      {
+        id: "qudsi", edition: "ara-qudsi", title: "الأربعون القدسية",
+        author: "مختارات الأحاديث القدسية الصحيحة",
+        count: "٤٠ حديثاً", badge: "الأحاديث القدسية", singleFile: true,
+        desc: "أربعون حديثاً قدسياً فيما يرويه النبي ﷺ عن ربه تبارك وتعالى."
+      }
+    ];
+
+    const OFFLINE_HADITHS = {
+      bukhari: [
+        { hadithnumber: 1, text: "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ، قَالَ حَدَّثَنَا سُفْيَانُ، قَالَ حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الأَنْصَارِيُّ، قَالَ أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ، أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ، يَقُولُ سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ ـ رضى الله عنه ـ عَلَى الْمِنْبَرِ قَالَ سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ»." }
+      ],
+      muslim: [
+        { hadithnumber: 1, text: "عَنْ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ قَالَ: بَيْنَمَا نَحْنُ عِنْدَ رَسُولِ اللَّهِ ﷺ ذَاتَ يَوْمٍ إِذْ طَلَعَ عَلَيْنَا رَجُلٌ شَدِيدُ بَيَاضِ الثِّيَابِ شَدِيدُ سَوَادِ الشَّعَرِ... (حديث جبريل في الإسلام والإيمان والإحسان)." }
       ]
     };
 
@@ -1856,7 +2079,15 @@
       fatwaQuery: "",
       tickets: JSON.parse(localStorage.getItem("manara_tickets") || "[]"),
       azkarTab: "morning",
-      azkarRemaining: {}
+      azkarRemaining: {},
+      hadithInfoCache: null,
+      activeHadithBook: null,
+      activeChapters: [],
+      activeChapterId: null,
+      loadedHadiths: [],
+      hadithVisibleCount: 20,
+      hadithSearchQuery: "",
+      savedHadiths: JSON.parse(localStorage.getItem("manara_saved_hadiths") || "[]")
     };
 
     function initAzkarCounts() {
@@ -1984,7 +2215,7 @@
     // ==============================
     function normalizeRoute(raw) {
       const clean = (raw || "/").replace(/^#/, "").split("?")[0] || "/";
-      if (["/", "/quran", "/fatwa", "/articles", "/azkar"].includes(clean)) return clean;
+      if (["/", "/quran", "/hadith", "/fatwa", "/articles", "/azkar"].includes(clean)) return clean;
       return "/";
     }
 
@@ -2030,6 +2261,7 @@
       }
       const ql = q.toLowerCase();
       const matchedSurahs = SURAHS.filter(s => s.name.includes(q) || s.englishName.toLowerCase().includes(ql) || String(s.number) === q).slice(0, 4);
+      const matchedBooks = HADITH_BOOKS.filter(b => b.title.includes(q) || b.author.includes(q) || b.id.includes(ql)).slice(0, 4);
       const matchedFatwas = FATWAS.filter(f => f.title.includes(q) || f.question.includes(q) || f.category.includes(q)).slice(0, 4);
       const matchedArticles = ARTICLES.filter(a => a.title.includes(q) || a.excerpt.includes(q) || a.category.includes(q)).slice(0, 3);
 
@@ -2037,6 +2269,10 @@
       if (matchedSurahs.length) {
         html += `<div class="search-group-label">السور القرآنية</div>`;
         html += matchedSurahs.map(s => `<button class="search-item" data-jump="surah" data-id="${s.number}"><span>سورة ${s.name}</span><span class="badge badge-emerald">${toArabicDigits(s.ayahs)} آية</span></button>`).join("");
+      }
+      if (matchedBooks.length) {
+        html += `<div class="search-group-label">كتب الحديث الشريف</div>`;
+        html += matchedBooks.map(b => `<button class="search-item" data-jump="hadithBook" data-id="${b.id}"><span>${b.title}</span><span class="badge badge-gold">${b.count}</span></button>`).join("");
       }
       if (matchedFatwas.length) {
         html += `<div class="search-group-label">الفتاوى</div>`;
@@ -2063,6 +2299,9 @@
       if (type === "surah") {
         navigate("/quran");
         openSurahReader(Number(id));
+      } else if (type === "hadithBook") {
+        navigate("/hadith");
+        openHadithBook(id);
       } else if (type === "fatwa") {
         navigate("/fatwa");
         state.fatwaCat = "all";
@@ -2243,6 +2482,359 @@
     });
     document.getElementById("nextSurahBtn").addEventListener("click", () => {
       if (state.currentSurah < 114) openSurahReader(state.currentSurah + 1);
+    });
+
+    // ==============================
+    // 10B. HADITH ENCYCLOPEDIA (LIVE API)
+    // ==============================
+    function renderHadithBooksGrid() {
+      document.getElementById("savedHadithCount").textContent = toArabicDigits(state.savedHadiths.length);
+      document.getElementById("hadithBooksGrid").innerHTML = HADITH_BOOKS.map(b => `
+        <button class="hadith-book-card" data-hadith-book="${b.id}">
+          <div>
+            <div class="fatwa-meta">
+              <span class="badge badge-emerald">${b.badge}</span>
+              <span class="badge badge-gold">${b.count}</span>
+            </div>
+            <h3 style="margin:6px 0 4px;font-size:1.15rem;color:var(--emerald-900);">${b.title}</h3>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">${b.author}</div>
+            <p style="margin:0;font-size:0.85rem;color:var(--text-muted);">${b.desc}</p>
+          </div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--emerald-900);padding-top:8px;border-top:1px solid var(--border);width:100%;">
+            تصفح الكتاب والأبواب ←
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function renderSavedHadithsPanel() {
+      const panel = document.getElementById("savedHadithsPanel");
+      if (!state.savedHadiths.length) {
+        panel.innerHTML = `<div class="card" style="text-align:center;">لم تقم بحفظ أي حديث بعد. افتح أي كتاب حديث واضغط على «☆ حفظ» للرجوع إليه هنا.</div>`;
+        return;
+      }
+      panel.innerHTML = state.savedHadiths.map(h => `
+        <article class="hadith-card">
+          <div class="fatwa-meta">
+            <span class="badge badge-emerald">${h.bookTitle}</span>
+            <span class="badge badge-gold">حديث رقم ${toArabicDigits(h.number)}</span>
+          </div>
+          <p class="hadith-text">${h.text}</p>
+          <div class="hadith-card-actions">
+            <button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;" data-copy-text="${encodeURIComponent(h.text + ' — ' + h.bookTitle + ' (' + h.number + ')')}">نسخ الحديث</button>
+            <button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;" data-remove-saved="${h.key}">إزالة من المحفوظات</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("hadithMainTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      const tab = btn.dataset.htab;
+      document.querySelectorAll("#hadithMainTabs .pill").forEach(p => p.classList.toggle("active", p === btn));
+      document.getElementById("hadithBooksGrid").style.display = tab === "books" ? "grid" : "none";
+      document.getElementById("savedHadithsPanel").style.display = tab === "saved" ? "block" : "none";
+      if (tab === "saved") renderSavedHadithsPanel();
+    });
+
+    document.getElementById("hadithBooksGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-hadith-book]");
+      if (card) openHadithBook(card.dataset.hadithBook);
+    });
+
+    document.getElementById("backToHadithBooksBtn").addEventListener("click", () => {
+      document.getElementById("hadithReaderPanel").style.display = "none";
+      document.getElementById("hadithBooksPanel").style.display = "block";
+      renderHadithBooksGrid();
+    });
+
+    async function ensureHadithInfo() {
+      if (state.hadithInfoCache) return state.hadithInfoCache;
+      const res = await fetch(`${HADITH_API_BASE}/info.json`);
+      if (!res.ok) throw new Error("info fetch failed");
+      state.hadithInfoCache = await res.json();
+      return state.hadithInfoCache;
+    }
+
+    async function openHadithBook(bookId) {
+      const book = HADITH_BOOKS.find(b => b.id === bookId);
+      if (!book) return;
+      state.activeHadithBook = book;
+      state.hadithSearchQuery = "";
+      state.hadithVisibleCount = 20;
+      document.getElementById("hadithTextSearchInput").value = "";
+      document.getElementById("chapterFilterInput").value = "";
+      document.getElementById("hadithBooksPanel").style.display = "none";
+      document.getElementById("hadithReaderPanel").style.display = "block";
+      document.getElementById("activeHadithBookTitle").textContent = book.title;
+      document.getElementById("activeHadithBookAuthor").textContent = `${book.author} • ${book.count}`;
+      document.getElementById("hadithListContainer").innerHTML = `<div class="card" style="text-align:center;">جاري تحميل ${book.title} من المصدر الموثق...</div>`;
+      document.getElementById("hadithPagination").innerHTML = "";
+
+      if (book.singleFile) {
+        document.getElementById("hadithChaptersPanel").style.display = "none";
+        document.querySelector(".hadith-reader-layout").style.gridTemplateColumns = "1fr";
+        try {
+          const res = await fetch(`${HADITH_API_BASE}/editions/${book.edition}.min.json`);
+          if (!res.ok) throw new Error("Book fetch failed");
+          const data = await res.json();
+          state.loadedHadiths = (data.hadiths || []).filter(h => h.text && h.text.trim());
+          document.getElementById("hadithChapterMeta").textContent = `إجمالي الأحاديث: ${toArabicDigits(state.loadedHadiths.length)}`;
+          renderLoadedHadiths();
+        } catch (_) {
+          document.getElementById("hadithListContainer").innerHTML = `<div class="notice-box">تعذر تحميل ${book.title} حالياً. تحقق من الاتصال بالإنترنت وأعد المحاولة.</div>`;
+        }
+        return;
+      }
+
+      document.getElementById("hadithChaptersPanel").style.display = "block";
+      document.querySelector(".hadith-reader-layout").style.gridTemplateColumns = "";
+      document.getElementById("hadithChaptersList").innerHTML = `<div style="font-size:0.82rem;color:var(--text-muted);padding:8px;">جاري تحميل فهرس الأبواب...</div>`;
+
+      try {
+        const info = await ensureHadithInfo();
+        const meta = info?.[book.id]?.metadata;
+        const sectionsObj = meta?.sections || {};
+        const detailsObj = meta?.section_details || {};
+        state.activeChapters = Object.entries(sectionsObj)
+          .filter(([id, name]) => Number(id) > 0 && name && name.trim())
+          .map(([id, name]) => ({
+            id,
+            name,
+            first: detailsObj[id]?.hadithnumber_first,
+            last: detailsObj[id]?.hadithnumber_last
+          }));
+        renderChaptersList();
+        if (state.activeChapters.length) {
+          loadHadithChapter(state.activeChapters[0].id);
+        }
+      } catch (_) {
+        state.activeChapters = [];
+        document.getElementById("hadithChaptersList").innerHTML = `<div style="font-size:0.82rem;color:var(--text-muted);">وضع عدم الاتصال</div>`;
+        state.loadedHadiths = OFFLINE_HADITHS[book.id] || OFFLINE_HADITHS.bukhari;
+        document.getElementById("hadithChapterMeta").textContent = "مقتطف محفوظ (وضع عدم الاتصال)";
+        renderLoadedHadiths();
+      }
+    }
+
+    const CHAPTER_AR_MAP = {
+      "Revelation": "بدء الوحي",
+      "Belief": "الإيمان",
+      "The Book of Faith": "كتاب الإيمان",
+      "Knowledge": "العلم",
+      "Ablutions (Wudu')": "الوضوء",
+      "Purification (Kitab Al-Taharah)": "كتاب الطهارة",
+      "The Book of Purification": "كتاب الطهارة",
+      "Bathing (Ghusl)": "الغسل",
+      "Menstrual Periods": "الحيض",
+      "The Book of Menstruation": "كتاب الحيض",
+      "Rubbing hands and feet with dust (Tayammum)": "التيمم",
+      "Prayers (Salat)": "الصلاة",
+      "The Book of Prayers": "كتاب الصلاة",
+      "Prayer (Kitab Al-Salat)": "كتاب الصلاة",
+      "Times of the Prayers": "مواقيت الصلاة",
+      "Call to Prayers (Adhaan)": "الأذان",
+      "Friday Prayer": "الجمعة",
+      "Fear Prayer": "صلاة الخوف",
+      "The Two Festivals (Eids)": "العيدين",
+      "Witr Prayer": "الوتر",
+      "Invoking Allah for Rain (Istisqaa)": "الاستسقاء",
+      "Eclipses": "الكسوف",
+      "Prostration During Recital of Qur'an": "سجود القرآن",
+      "Shortening the Prayers (At-Taqseer)": "تقصير الصلاة",
+      "Prayer at Night (Tahajjud)": "التهجد",
+      "Virtues of Prayer at Masjid Makkah and Madinah": "فضل الصلاة في مسجد مكة والمدينة",
+      "Actions while Praying": "العمل في الصلاة",
+      "Forgetfulness in Prayer": "السهو",
+      "Funerals (Al-Janaa'iz)": "الجنائز",
+      "Obligatory Charity Tax (Zakat)": "الزكاة",
+      "The Book of Zakat": "كتاب الزكاة",
+      "Hajj (Pilgrimage)": "الحج",
+      "The Book of Pilgrimage": "كتاب الحج",
+      "`Umrah (Minor pilgrimage)": "العمرة",
+      "Fasting": "الصوم",
+      "The Book of Fasting": "كتاب الصيام",
+      "Praying at Night in Ramadaan (Taraweeh)": "صلاة التراويح",
+      "Virtues of the Night of Qadr": "فضل ليلة القدر",
+      "Retiring to a Mosque for Remembrance of Allah (I'tikaf)": "الاعتكاف",
+      "Sales and Trade": "البيوع",
+      "Book of Transactions": "كتاب البيوع",
+      "Wedlock, Marriage (Nikaah)": "النكاح",
+      "Divorce": "الطلاق",
+      "Prophets": "أحاديث الأنبياء",
+      "Virtues and Merits of the Prophet (pbuh) and his Companions": "المناقب",
+      "Good Manners and Form (Al-Adab)": "الأدب",
+      "Invocations": "الدعوات",
+      "To make the Heart Tender (Ar-Riqaq)": "الرقاق",
+      "Divine Will (Al-Qadar)": "القدر",
+      "Oneness, Uniqueness of Allah (Tawheed)": "التوحيد"
+    };
+
+    function localizeChapterName(name) {
+      return CHAPTER_AR_MAP[name] || name;
+    }
+
+    function renderChaptersList(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const list = state.activeChapters.filter(c => {
+        const ar = localizeChapterName(c.name);
+        return !q || ar.includes(filterText.trim()) || c.name.toLowerCase().includes(q) || String(c.id) === q;
+      });
+      document.getElementById("hadithChaptersList").innerHTML = list.map(c => `
+        <button class="chapter-btn ${c.id === state.activeChapterId ? "active" : ""}" data-chapter-id="${c.id}">
+          <span>${toArabicDigits(c.id)}. ${localizeChapterName(c.name)}</span>
+        </button>
+      `).join("") || `<div style="font-size:0.8rem;color:var(--text-muted);padding:8px;">لا توجد أبواب مطابقة.</div>`;
+    }
+
+    async function loadHadithChapter(chapterId) {
+      const book = state.activeHadithBook;
+      if (!book) return;
+      state.activeChapterId = String(chapterId);
+      state.hadithVisibleCount = 20;
+      renderChaptersList(document.getElementById("chapterFilterInput").value);
+      document.getElementById("hadithListContainer").innerHTML = `<div class="card" style="text-align:center;">جاري تحميل أحاديث الباب...</div>`;
+      document.getElementById("hadithPagination").innerHTML = "";
+
+      try {
+        const res = await fetch(`${HADITH_API_BASE}/editions/${book.edition}/sections/${chapterId}.min.json`);
+        if (!res.ok) throw new Error("Section fetch failed");
+        const data = await res.json();
+        state.loadedHadiths = (data.hadiths || []).filter(h => h.text && h.text.trim());
+        const rawName = data?.metadata?.section?.[chapterId] || `الباب ${chapterId}`;
+        const chName = localizeChapterName(rawName);
+        document.getElementById("hadithChapterMeta").textContent = `${chName} • ${toArabicDigits(state.loadedHadiths.length)} حديث`;
+        renderLoadedHadiths();
+      } catch (_) {
+        document.getElementById("hadithListContainer").innerHTML = `<div class="notice-box">تعذر تحميل هذا الباب. حاول مرة أخرى.</div>`;
+      }
+    }
+
+    function renderLoadedHadiths() {
+      const book = state.activeHadithBook;
+      const q = state.hadithSearchQuery.trim();
+      const filtered = state.loadedHadiths.filter(h => !q || h.text.includes(q) || String(h.hadithnumber) === q);
+      const container = document.getElementById("hadithListContainer");
+      const pagEl = document.getElementById("hadithPagination");
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;">لا توجد أحاديث مطابقة لعبارة البحث في هذا الباب.</div>`;
+        pagEl.innerHTML = "";
+        return;
+      }
+
+      const slice = filtered.slice(0, state.hadithVisibleCount);
+      container.innerHTML = slice.map(h => {
+        const key = `${book.id}:${h.hadithnumber}`;
+        const isSaved = state.savedHadiths.some(x => x.key === key);
+        const copyPayload = encodeURIComponent(`${h.text}\n— ${book.title}، حديث رقم ${h.hadithnumber}`);
+        return `
+          <article class="hadith-card">
+            <div class="fatwa-meta">
+              <span class="badge badge-emerald">${book.title}</span>
+              <span class="badge badge-gold">حديث رقم ${toArabicDigits(h.hadithnumber)}</span>
+            </div>
+            <p class="hadith-text">${h.text}</p>
+            <div class="hadith-card-actions">
+              <span style="font-size:0.78rem;color:var(--text-muted);">${book.author}</span>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;" data-copy-text="${copyPayload}">نسخ الحديث</button>
+                <button class="btn ${isSaved ? "btn-gold" : "btn-secondary"}" style="padding:6px 12px;font-size:0.82rem;" data-save-hadith="${h.hadithnumber}">
+                  ${isSaved ? "★ محفوظ" : "☆ حفظ"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (filtered.length > state.hadithVisibleCount) {
+        const rem = filtered.length - state.hadithVisibleCount;
+        pagEl.innerHTML = `<button class="btn btn-primary" id="loadMoreHadithsBtn">عرض المزيد (${toArabicDigits(rem)} حديث متبقٍ)</button>`;
+        document.getElementById("loadMoreHadithsBtn").addEventListener("click", () => {
+          state.hadithVisibleCount += 25;
+          renderLoadedHadiths();
+        });
+      } else {
+        pagEl.innerHTML = "";
+      }
+    }
+
+    document.getElementById("hadithChaptersList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-chapter-id]");
+      if (btn) loadHadithChapter(btn.dataset.chapterId);
+    });
+
+    document.getElementById("chapterFilterInput").addEventListener("input", (e) => {
+      renderChaptersList(e.target.value);
+    });
+
+    document.getElementById("hadithTextSearchInput").addEventListener("input", (e) => {
+      state.hadithSearchQuery = e.target.value;
+      state.hadithVisibleCount = 20;
+      renderLoadedHadiths();
+    });
+
+    document.getElementById("jumpHadithForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const num = Number(document.getElementById("jumpHadithNumber").value);
+      const book = state.activeHadithBook;
+      if (!book || !num || num < 1) return;
+      document.getElementById("hadithListContainer").innerHTML = `<div class="card" style="text-align:center;">جاري جلب الحديث رقم ${toArabicDigits(num)}...</div>`;
+      document.getElementById("hadithPagination").innerHTML = "";
+      try {
+        const res = await fetch(`${HADITH_API_BASE}/editions/${book.edition}/${num}.min.json`);
+        if (!res.ok) throw new Error("Not found");
+        const data = await res.json();
+        const found = (data.hadiths || []).filter(h => h.text && h.text.trim());
+        if (!found.length) throw new Error("Empty");
+        state.loadedHadiths = found;
+        state.hadithSearchQuery = "";
+        document.getElementById("hadithTextSearchInput").value = "";
+        document.getElementById("hadithChapterMeta").textContent = `نتيجة الانتقال للحديث رقم ${toArabicDigits(num)}`;
+        renderLoadedHadiths();
+      } catch (_) {
+        document.getElementById("hadithListContainer").innerHTML = `<div class="notice-box">لم يُعثر على حديث بهذا الرقم (${toArabicDigits(num)}) في ${book.title}.</div>`;
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-copy-text]");
+      if (copyBtn) {
+        const text = decodeURIComponent(copyBtn.dataset.copyText);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "تم النسخ ✓";
+        setTimeout(() => { copyBtn.textContent = orig; }, 1400);
+        return;
+      }
+      const saveBtn = e.target.closest("[data-save-hadith]");
+      if (saveBtn && state.activeHadithBook) {
+        const num = Number(saveBtn.dataset.saveHadith);
+        const book = state.activeHadithBook;
+        const key = `${book.id}:${num}`;
+        const idx = state.savedHadiths.findIndex(x => x.key === key);
+        if (idx >= 0) {
+          state.savedHadiths.splice(idx, 1);
+        } else {
+          const item = state.loadedHadiths.find(h => Number(h.hadithnumber) === num);
+          if (item) {
+            state.savedHadiths.unshift({ key, bookId: book.id, bookTitle: book.title, number: num, text: item.text });
+          }
+        }
+        localStorage.setItem("manara_saved_hadiths", JSON.stringify(state.savedHadiths));
+        document.getElementById("savedHadithCount").textContent = toArabicDigits(state.savedHadiths.length);
+        renderLoadedHadiths();
+        return;
+      }
+      const remBtn = e.target.closest("[data-remove-saved]");
+      if (remBtn) {
+        state.savedHadiths = state.savedHadiths.filter(x => x.key !== remBtn.dataset.removeSaved);
+        localStorage.setItem("manara_saved_hadiths", JSON.stringify(state.savedHadiths));
+        document.getElementById("savedHadithCount").textContent = toArabicDigits(state.savedHadiths.length);
+        renderSavedHadithsPanel();
+      }
     });
 
     // ==============================
@@ -2484,6 +3076,7 @@
 
     // Initial renders
     renderSurahGrid();
+    renderHadithBooksGrid();
     renderFatwas();
     renderSavedTickets();
     renderArticles();
