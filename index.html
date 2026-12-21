@@ -452,7 +452,43 @@
 
     .prayer-meta {
       font-size: 0.75rem;
-      color: rgba(247, 244, 236, 0.78);
+      color: rgba(247, 244, 236, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .city-select {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .city-select option {
+      background: #064e3b;
+      color: #ffffff;
+    }
+
+    .geo-btn {
+      background: rgba(212, 175, 55, 0.2);
+      color: #f6dc82;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .geo-btn:hover {
+      background: rgba(212, 175, 55, 0.35);
     }
 
     /* Main Content */
@@ -1571,7 +1607,11 @@
           <span class="countdown-timer" id="prayerCountdown">--:--:--</span>
         </div>
         <div class="prayer-list" id="prayerList"></div>
-        <div class="prayer-meta" id="prayerMeta">القاهرة • جاري التحديث...</div>
+        <div class="prayer-meta">
+          <select id="prayerCitySelect" class="city-select" aria-label="اختر المحافظة أو المدينة"></select>
+          <button type="button" id="geoPrayerBtn" class="geo-btn" title="تحديد مواقيت الصلاة حسب موقعك الحالي">📍 موقعي</button>
+          <span id="prayerMeta">جاري التحديث...</span>
+        </div>
       </div>
     </div>
   </header>
@@ -2654,8 +2694,40 @@
     });
 
     // ==============================
-    // 7. PRAYER TIMES (Aladhan API + Fallback)
+    // 7. PRAYER TIMES (EGYPT GOVERNORATES + ALADHAN API + GEOLOCATION)
     // ==============================
+    const PRAYER_CITIES = [
+      { id: "Cairo", ar: "القاهرة", city: "Cairo", country: "Egypt", method: 5 },
+      { id: "Giza", ar: "الجيزة", city: "Giza", country: "Egypt", method: 5 },
+      { id: "Alexandria", ar: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5 },
+      { id: "Aswan", ar: "أسوان", city: "Aswan", country: "Egypt", method: 5 },
+      { id: "Luxor", ar: "الأقصر", city: "Luxor", country: "Egypt", method: 5 },
+      { id: "Qena", ar: "قنا", city: "Qena", country: "Egypt", method: 5 },
+      { id: "Sohag", ar: "سوهاج", city: "Sohag", country: "Egypt", method: 5 },
+      { id: "Asyut", ar: "أسيوط", city: "Asyut", country: "Egypt", method: 5 },
+      { id: "Minya", ar: "المنيا", city: "Minya", country: "Egypt", method: 5 },
+      { id: "Beni Suef", ar: "بني سويف", city: "Beni Suef", country: "Egypt", method: 5 },
+      { id: "Faiyum", ar: "الفيوم", city: "Faiyum", country: "Egypt", method: 5 },
+      { id: "Mansoura", ar: "الدقهلية (المنصورة)", city: "Mansoura", country: "Egypt", method: 5 },
+      { id: "Tanta", ar: "الغربية (طنطا)", city: "Tanta", country: "Egypt", method: 5 },
+      { id: "Zagazig", ar: "الشرقية (الزقازيق)", city: "Zagazig", country: "Egypt", method: 5 },
+      { id: "Damanhur", ar: "البحيرة (دمنهور)", city: "Damanhur", country: "Egypt", method: 5 },
+      { id: "Shibin El Kom", ar: "المنوفية", city: "Shibin El Kom", country: "Egypt", method: 5 },
+      { id: "Banha", ar: "القليوبية (بنها)", city: "Banha", country: "Egypt", method: 5 },
+      { id: "Kafr el-Sheikh", ar: "كفر الشيخ", city: "Kafr el-Sheikh", country: "Egypt", method: 5 },
+      { id: "Damietta", ar: "دمياط", city: "Damietta", country: "Egypt", method: 5 },
+      { id: "Port Said", ar: "بورسعيد", city: "Port Said", country: "Egypt", method: 5 },
+      { id: "Ismailia", ar: "الإسماعيلية", city: "Ismailia", country: "Egypt", method: 5 },
+      { id: "Suez", ar: "السويس", city: "Suez", country: "Egypt", method: 5 },
+      { id: "Hurghada", ar: "البحر الأحمر (الغردقة)", city: "Hurghada", country: "Egypt", method: 5 },
+      { id: "Sharm El Sheikh", ar: "جنوب سيناء (شرم الشيخ)", city: "Sharm El Sheikh", country: "Egypt", method: 5 },
+      { id: "Arish", ar: "شمال سيناء (العريش)", city: "Arish", country: "Egypt", method: 5 },
+      { id: "Marsa Matruh", ar: "مطروح", city: "Marsa Matruh", country: "Egypt", method: 5 },
+      { id: "Kharga", ar: "الوادي الجديد", city: "Kharga", country: "Egypt", method: 5 },
+      { id: "Makkah", ar: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4 },
+      { id: "Madinah", ar: "المدينة المنورة", city: "Madinah", country: "Saudi Arabia", method: 4 }
+    ];
+
     const FALLBACK_PRAYERS = {
       Fajr: "05:14",
       Dhuhr: "11:53",
@@ -2671,11 +2743,25 @@
       ["Isha", "العشاء"]
     ];
     let prayerTimings = { ...FALLBACK_PRAYERS };
-    let prayerSourceLabel = "القاهرة • مواقيت افتراضية";
+    let selectedCityId = localStorage.getItem("manara_prayer_city") || "Cairo";
+    let prayerSourceLabel = "جاري التحديث...";
 
-    async function loadPrayerTimes() {
+    const citySelectEl = document.getElementById("prayerCitySelect");
+    citySelectEl.innerHTML = PRAYER_CITIES.map(c =>
+      `<option value="${c.id}" ${c.id === selectedCityId ? "selected" : ""}>${c.ar}</option>`
+    ).join("");
+
+    async function loadPrayerTimes(cityId = selectedCityId) {
+      const cfg = PRAYER_CITIES.find(c => c.id === cityId) || PRAYER_CITIES[0];
+      selectedCityId = cfg.id;
+      localStorage.setItem("manara_prayer_city", cfg.id);
+      citySelectEl.value = cfg.id;
+      prayerSourceLabel = `${cfg.ar} • جاري التحديث...`;
+      renderPrayerStrip();
+
       try {
-        const res = await fetch("https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5");
+        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(cfg.city)}&country=${encodeURIComponent(cfg.country)}&method=${cfg.method}`;
+        const res = await fetch(url);
         if (!res.ok) throw new Error("API error");
         const data = await res.json();
         const t = data?.data?.timings;
@@ -2688,14 +2774,63 @@
             Maghrib: t.Maghrib.slice(0, 5),
             Isha: t.Isha.slice(0, 5)
           };
-          const hStr = hijri ? ` • ${hijri.day} ${hijri.month?.ar || ""} ${hijri.year} هـ` : "";
-          prayerSourceLabel = `القاهرة (Aladhan)${hStr}`;
+          const hStr = hijri ? `${hijri.day} ${hijri.month?.ar || ""} ${hijri.year} هـ` : "";
+          prayerSourceLabel = hStr || `${cfg.ar}`;
         }
       } catch (_) {
-        prayerSourceLabel = "القاهرة • مواقيت محفوظة";
+        prayerSourceLabel = `${cfg.ar} • مواقيت محفوظة`;
       }
       renderPrayerStrip();
     }
+
+    async function loadPrayerTimesByCoords(lat, lon) {
+      prayerSourceLabel = "موقعي الحالي • جاري التحديث...";
+      renderPrayerStrip();
+      try {
+        const url = `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=5`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const t = data?.data?.timings;
+        const hijri = data?.data?.date?.hijri;
+        if (t && t.Fajr) {
+          prayerTimings = {
+            Fajr: t.Fajr.slice(0, 5),
+            Dhuhr: t.Dhuhr.slice(0, 5),
+            Asr: t.Asr.slice(0, 5),
+            Maghrib: t.Maghrib.slice(0, 5),
+            Isha: t.Isha.slice(0, 5)
+          };
+          const hStr = hijri ? `${hijri.day} ${hijri.month?.ar || ""} ${hijri.year} هـ` : "";
+          prayerSourceLabel = `موقعي الحالي${hStr ? " • " + hStr : ""}`;
+        }
+      } catch (_) {
+        prayerSourceLabel = "تعذر جلب مواقيت الموقع";
+      }
+      renderPrayerStrip();
+    }
+
+    citySelectEl.addEventListener("change", (e) => {
+      loadPrayerTimes(e.target.value);
+    });
+
+    document.getElementById("geoPrayerBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        prayerSourceLabel = "المتصفح لا يدعم تحديد الموقع";
+        renderPrayerStrip();
+        return;
+      }
+      prayerSourceLabel = "جاري تحديد موقعك...";
+      renderPrayerStrip();
+      navigator.geolocation.getCurrentPosition(
+        (pos) => loadPrayerTimesByCoords(pos.coords.latitude, pos.coords.longitude),
+        () => {
+          prayerSourceLabel = "اختر محافظتك من القائمة";
+          renderPrayerStrip();
+        },
+        { timeout: 8000 }
+      );
+    });
 
     function renderPrayerStrip() {
       const now = new Date();
