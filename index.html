@@ -1628,12 +1628,35 @@
           </div>
           <div class="filter-pills" id="hadithMainTabs">
             <button class="pill active" data-htab="books">كتب الحديث (٩)</button>
+            <button class="pill" data-htab="dorar">تحقق من حديث (الدرر السنية)</button>
             <button class="pill" data-htab="explained">أحاديث مشروحة بالفقه</button>
             <button class="pill" data-htab="saved">الأحاديث المحفوظة (<span id="savedHadithCount">٠</span>)</button>
           </div>
         </div>
 
         <div class="grid-3" id="hadithBooksGrid"></div>
+        <div id="dorarPanel" style="display:none;">
+          <div class="card" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0;color:var(--emerald-900);">الموسوعة الحديثية — البحث والتحقق عبر الدرر السنية (Dorar API)</h3>
+                <p style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);">اكتب طرفاً من أي حديث للتحقق من صحته والراوي والمحدث والمصدر وخلاصة الحكم مباشرة من موقع الدرر السنية.</p>
+              </div>
+              <a href="https://dorar.net/api-services" target="_blank" rel="noopener noreferrer" class="badge badge-gold" style="padding:5px 10px;">Dorar.net API ↗</a>
+            </div>
+            <form id="dorarSearchForm" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input type="search" id="dorarSearchInput" required placeholder="مثال: إنما الأعمال بالنيات، خيركم من تعلم القرآن..." style="flex:1;min-width:220px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-alt);font-size:0.92rem;" />
+              <button type="submit" class="btn btn-primary">بحث وتحقق</button>
+            </form>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+              <span style="font-size:0.78rem;color:var(--text-muted);align-self:center;">أمثلة سريعة:</span>
+              <button type="button" class="pill" data-dorar-sample="إنما الأعمال بالنيات">إنما الأعمال بالنيات</button>
+              <button type="button" class="pill" data-dorar-sample="خيركم من تعلم القرآن">خيركم من تعلم القرآن</button>
+              <button type="button" class="pill" data-dorar-sample="المسلم من سلم المسلمون">المسلم من سلم المسلمون</button>
+            </div>
+          </div>
+          <div id="dorarResultsContainer"></div>
+        </div>
         <div id="explainedHadithsPanel" style="display:none;">
           <div class="toolbar" style="margin-bottom:14px;">
             <div class="filter-pills" id="hadeethEncCategories"></div>
@@ -2904,6 +2927,7 @@
       const tab = btn.dataset.htab;
       document.querySelectorAll("#hadithMainTabs .pill").forEach(p => p.classList.toggle("active", p === btn));
       document.getElementById("hadithBooksGrid").style.display = tab === "books" ? "grid" : "none";
+      document.getElementById("dorarPanel").style.display = tab === "dorar" ? "block" : "none";
       document.getElementById("explainedHadithsPanel").style.display = tab === "explained" ? "block" : "none";
       document.getElementById("savedHadithsPanel").style.display = tab === "saved" ? "block" : "none";
       if (tab === "saved") renderSavedHadithsPanel();
@@ -3629,6 +3653,96 @@
     });
     document.getElementById("hadithStudyModal").addEventListener("click", (e) => {
       if (e.target.id === "hadithStudyModal") e.target.classList.remove("open");
+    });
+
+    // ==============================
+    // 10C-2. DORAR.NET API (VERCEL /api/dorar + GRACEFUL FALLBACK)
+    // ==============================
+    function parseDorarHtml(htmlStr) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlStr || "", "text/html");
+      const hadithNodes = doc.querySelectorAll(".hadith");
+      const infoNodes = doc.querySelectorAll(".hadith-info");
+      const results = [];
+      hadithNodes.forEach((hNode, idx) => {
+        const text = hNode.textContent.replace(/^\d+\s*-\s*/, "").trim();
+        const infoEl = infoNodes[idx];
+        const infoText = infoEl ? infoEl.textContent.trim() : "";
+        if (text) results.push({ text, infoText });
+      });
+      return results;
+    }
+
+    async function runDorarSearch(query) {
+      const q = (query || "").trim();
+      if (!q) return;
+      document.getElementById("dorarSearchInput").value = q;
+      const container = document.getElementById("dorarResultsContainer");
+      container.innerHTML = `<div class="card" style="text-align:center;">جاري البحث والتحقق في الموسوعة الحديثية للدرر السنية...</div>`;
+
+      // When opened locally as file://, browser blocks cross-origin dorar.net (ORB/CORS);
+      // On Vercel (http/https), /api/dorar proxies dorar.net/dorar_api.json cleanly.
+      if (window.location.protocol === "file:") {
+        container.innerHTML = `
+          <div class="notice-box">
+            <span>عند النشر على <strong>Vercel</strong> يعمل البحث المباشر عبر <code>/api/dorar</code> تلقائياً (المتصفح يمنع الاتصال المباشر بـ dorar.net من ملف محلي <code>file://</code>).</span>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://dorar.net/hadith/search?q=${encodeURIComponent(q)}">فتح النتيجة مباشرة في الدرر السنية ↗</a>
+          </div>`;
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/dorar?skey=${encodeURIComponent(q)}`);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const rawHtml = data?.ahadith?.result || "";
+        const items = parseDorarHtml(rawHtml);
+
+        if (!items.length) {
+          container.innerHTML = `
+            <div class="notice-box">
+              <span>لم يُعثر على نتائج مطابقة في الدرر السنية لعبارة «${q}».</span>
+              <a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://dorar.net/hadith/search?q=${encodeURIComponent(q)}">البحث في موقع الدرر السنية ↗</a>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <div style="margin-bottom:10px;font-size:0.84rem;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span>نتائج الموسوعة الحديثية (الدرر السنية): <strong>${toArabicDigits(items.length)}</strong> نتيجة</span>
+            <a target="_blank" rel="noopener noreferrer" href="https://dorar.net/hadith/search?q=${encodeURIComponent(q)}" style="color:var(--emerald-900);font-weight:700;">عرض المزيد على dorar.net ↗</a>
+          </div>
+          ${items.map((item, i) => `
+            <article class="hadith-card">
+              <div class="fatwa-meta">
+                <span class="badge badge-emerald">الدرر السنية</span>
+                <span class="badge badge-gold">نتيجة ${toArabicDigits(i + 1)}</span>
+              </div>
+              <p class="hadith-text" style="font-size:1.38rem;">${item.text}</p>
+              ${item.infoText ? `<div class="study-section" style="margin-bottom:10px;padding:10px 12px;font-size:0.84rem;line-height:1.8;">${item.infoText}</div>` : ""}
+              <div class="hadith-card-actions">
+                <span style="font-size:0.78rem;color:var(--text-muted);">المصدر: الموسوعة الحديثية — موقع الدرر السنية</span>
+                <button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;" data-copy-text="${encodeURIComponent(item.text + '\n' + item.infoText)}">نسخ الحديث والحكم</button>
+              </div>
+            </article>
+          `).join("")}
+        `;
+      } catch (_) {
+        container.innerHTML = `
+          <div class="notice-box">
+            <span>تعذر الوصول المباشر لخدمة الدرر السنية الآن.</span>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://dorar.net/hadith/search?q=${encodeURIComponent(q)}">فتح النتيجة مباشرة في dorar.net ↗</a>
+          </div>`;
+      }
+    }
+
+    document.getElementById("dorarSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runDorarSearch(document.getElementById("dorarSearchInput").value);
+    });
+    document.getElementById("dorarPanel").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dorar-sample]");
+      if (btn) runDorarSearch(btn.dataset.dorarSample);
     });
 
     // ==============================
